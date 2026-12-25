@@ -1,15 +1,17 @@
 # Development Status
 
-**Current phase:** Initial repository scaffolding
-**Status:** Initial repository scaffold and documentation approved; application implementation has not started.
+**Current phase:** Architecture review planning
+**Status:** Initial repository scaffold is complete, approved, committed, and pushed. Architecture review and human architecture approval remain pending; application implementation has not started.
 
 ## Completed in this phase
 
+- Completed and received human approval for the initial repository scaffold and its documentation.
+- Committed the scaffold as `81b7feb` (`Initial RSEE project scaffold`) on `main` and successfully pushed it to `origin/main`.
 - Confirmed the local repository root and existing Git origin.
 - Inspected the initially empty working tree and preserved repository configuration.
 - Added project entry-point, charter, status, changelog, structure, architecture, and ADR documentation.
 - Added placeholder directories for future source, song content, and tests.
-- Human approval recorded for the initial repository scaffold and its documentation. This approval does not cover the proposed engine architecture.
+- Scaffold approval does not cover the proposed engine architecture.
 - Recorded human-selected lyric requirements for prominent current-line presentation with surrounding lines visible, line-level and word-level timestamps, manual or automatically generated timestamps with human-reviewed corrections taking precedence, synchronization to actual playback position, and automatic return to the active lyric after manual scrolling away.
 - Recorded human-selected visual response requirements combining real-time influence from bass, midrange, high frequencies, and overall energy.
 - Expanded the human-selected visual requirements to specify browser analysis of actual playback, the proposed influence of each frequency/energy range, one combined visual system, lyric readability protection, and audio-analysis-driven behavior rather than manually assigned timelines.
@@ -46,12 +48,11 @@
 - Approval of recipient-collection product requirements does not approve collection architecture. Engine architecture, interfaces, data formats, and runtime relationships remain pending human review and approval.
 - The previously identified accounts/database scope conflict is resolved as an initial-release restriction. Initial publishing authorization rules are approved, but the technical mechanism remains unresolved. No database, authentication, hosting, subscription, distribution, or publishing-interface mechanism has been selected.
 - Architectural planning and approval before implementation.
-- Explicit approval for the first commit and push; neither has been made.
 - Select a technology stack and define testing/build workflow during the approved planning phase.
 
 ## Repository observations
 
-- The repository is on branch `main` and has no commits yet.
+- The repository is on branch `main` at commit `81b7feb` (`Initial RSEE project scaffold`).
 - The configured `origin` points to the requested RSEE GitHub repository.
-- The GitHub remote exists and is correctly configured, but currently advertises no branch heads. Git's `origin/main [gone]` indication reflects that no remote `main` branch exists; it does not indicate a broken remote configuration.
-- The first commit and push remain pending explicit approval. No remote or GitHub settings changes were made.
+- `main` tracks `origin/main`; the remote branch points to the same scaffold commit, which was successfully pushed.
+- No application implementation has started. Architecture review and human approval remain pending.
