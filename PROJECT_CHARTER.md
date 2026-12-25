@@ -2,7 +2,7 @@
 
 ## Current delivery direction — 2026-12-25
 
-For the current recipient delivery, the earlier elaborate engine experience is superseded by four simple, standalone pages: one for Lia, Erica, Robin, and Ryan. Each page shows the recipient and song title, a native player for the original MP3, and the complete static lyrics from the existing Markdown source. No lyric synchronization, visualizer, animation, collection browsing, account, or publishing interface is part of this delivery. The earlier broader product and architecture plan below is deferred for this work and does not block these pages.
+For the current recipient delivery, the earlier elaborate engine experience is superseded by five simple, standalone pages: one for Lia, Erica, Robin, Ryan, and Peggy. Each page shows the recipient and song title, a native player for the original MP3, and the complete static lyrics from a Markdown source. No lyric synchronization, visualizer, animation, collection browsing, account, or publishing interface is part of this delivery. Peggy's display title is inferred from the audio and lyric filenames because the ODT lyric source has no title. The earlier broader product and architecture plan below is deferred for this work and does not block these pages.
 
 ## Purpose
 
