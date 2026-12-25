@@ -52,7 +52,7 @@
 
 ## Repository observations
 
-- The repository is on branch `main` at commit `81b7feb` (`Initial RSEE project scaffold`).
+- The repository's primary branch is `main`.
 - The configured `origin` points to the requested RSEE GitHub repository.
 - `main` tracks `origin/main`; the remote branch points to the same scaffold commit, which was successfully pushed.
 - No application implementation has started. Architecture review and human approval remain pending.
