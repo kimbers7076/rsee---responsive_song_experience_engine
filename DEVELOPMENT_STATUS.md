@@ -37,4 +37,4 @@ The MP3 requests returned HTTP 206 for byte ranges, and lyric/page requests load
 
 This four-page delivery supersedes the previous elaborate Lia prototype for the current recipient experience. The broader reusable engine, recipient collection, lyric synchronization, and audio-visualizer planning remains in older project documents as deferred planning; none of it is required by these pages.
 
-Original MP3 recordings and ODT lyric sources were not modified. The Markdown lyric files are included as page content. The initial scaffold commit remains `81b7feb`; earlier local Milestone A work remains in Git history. Deployment changes are not yet committed or pushed.
+Original MP3 recordings and ODT lyric sources were not modified. The Markdown lyric files are included as page content. The initial scaffold commit remains `81b7feb`; earlier local Milestone A work remains in Git history. Website and deployment files are committed and pushed to `origin/main` as `2c02b1d`; the Pages source setting remains pending.
