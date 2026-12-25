@@ -1,0 +1,25 @@
+# Changelog
+
+All notable repository changes are recorded here. This project has not yet released an application.
+
+## Unreleased — 2026-12-24
+
+- Established the initial RSEE directory scaffold.
+- Added project charter, status, repository structure, architecture overview, and initial architecture decision record.
+- Added a repository README and documented the absence of application implementation and automated checks.
+- Clarified permanent product exclusions, approval sequencing, repository remote status, and proposed playback/lyric/audio-analysis architecture relationships.
+- Recorded human approval of the initial repository scaffold and documentation; the engine architecture remains pending separate approval.
+- 2026-12-24: Added proposed planning requirements for line- and word-level lyric synchronization, current-line presentation with surrounding lyrics available, and combined real-time audio influence on visuals.
+- 2026-12-24: Narrowed proposed initial architecture scope to one complete personalized experience per song package, clarified lyric timing and responsive presentation requirements, and deferred multi-track, multi-profile, alternate-style, and multi-experience generation capabilities.
+- 2026-12-24: Recorded human-selected lyric presentation and synchronization behavior, including timestamp correction precedence, playback-position synchronization, and return to the active lyric after manual scrolling.
+- 2026-12-24: Recorded human-selected real-time audio-reactive visual behavior, combined frequency/energy influence, lyric readability protection, and audio-analysis-driven timing.
+- 2026-12-24: Added proposed responsive presentation requirements for mobile portrait, mobile landscape, desktop, and television, including automatic adaptation and uninterrupted playback/lyric synchronization.
+- 2026-12-24: Recorded human-selected opening, playback, closing, and replay behavior for the personalized song experience.
+- 2026-12-24: Added the proposed recipient collection model, including persistent shareable links, expandable categorized entries, browsing/filtering behavior, and boundaries for unresolved platform and presentation decisions.
+- 2026-12-24: Recorded human approval of RSEE's two initial responsibilities and collection scope, including persistent recipient links, additions over time, and exclusion of public self-service and recipient-managed content workflows from initial scope.
+- 2026-12-24: Clarified which recipient-collection requirements are approved product scope and which collection behavior and architecture decisions remain proposed or unresolved.
+- 2026-12-24: Recorded four conceptual responsibilities selected for architecture planning and clarified collection, presentation, active experience, engine, and song-content boundaries without adding repository layers.
+- 2026-12-24: Recorded dependency and ownership review findings, including engine independence from recipient/collection context, Presentation Layer navigation and rendering ownership, responsive continuity, and unresolved layout responsibility split.
+- 2026-12-24: Recorded approved account-free recipient access and future compatibility goals for distribution, subscriptions, creator/customer accounts, and publishing; flagged the existing permanent accounts/database exclusion for human reconciliation.
+- 2026-12-24: Recorded human approval that no accounts or database is an initial-release restriction rather than a permanent product exclusion; clarified future compatibility and retained account-free recipient collection access.
+- 2026-12-24: Recorded approved initial publishing permissions for the RSEE owner or owner-authorized people, recipient browse/play-only permissions, and the separate future goal of authenticated creator publishing.
