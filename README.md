@@ -1,18 +1,33 @@
-# RSEE — Responsive Song Experience Engine
+# RSEE — Personal Song Pages
 
-RSEE is a planned reusable, responsive, browser-based engine for personalized song experiences. Its intended experience combines audio playback, synchronized lyrics, and music-responsive visuals, with song-specific content supplied separately from reusable engine behavior.
+The current recipient-facing deliverable is four simple, standalone song pages. Each page shows one recipient's name, that song's title, a native browser audio player for the original MP3, and the complete written lyrics below the player. The lyric wording is loaded from the existing Markdown source.
 
-This repository contains the project charter, planning documentation, initial directory scaffold, and the first Lia's Song playback page. Milestone A provides basic playback of the original recording. Lyrics, synchronization, music-reactive visuals, and the remaining experience flow are not implemented. Requirements, proposals, pending approvals, and implemented work are distinguished throughout the documentation.
+The pages have no shared song directory or links to one another. They use a warm responsive layout, require no account or installation, and include `noindex` metadata to discourage search indexing. An unlisted link is not password protection: anyone who obtains a link may access the page and recording.
 
-## Start here
+## Current implementation
 
-- [Project charter](PROJECT_CHARTER.md) — objectives, scope, boundaries, and principles.
-- [Development status](DEVELOPMENT_STATUS.md) — current state and completed work.
-- [Repository structure](docs/REPOSITORY_STRUCTURE.md) — directory map and intended contents.
-- [Architecture overview](docs/architecture/OVERVIEW.md) — proposed system boundaries and open questions.
-- [Architecture decision records](docs/architecture/decisions/) — recorded decisions and proposals.
+- Lia: `lia/`
+- Erica: `erica/`
+- Robin: `robin/`
+- Ryan: `ryan/`
+
+The root page does not list recipients or songs. The pages use plain HTML, CSS, JavaScript, native audio controls, and no added dependencies.
+
+## Local preview
+
+Serve the repository through HTTP. The server must support byte-range requests for reliable MP3 seeking. A server without byte-range support may play the audio but fail to seek correctly.
+
+## Hosting status
+
+GitHub Pages is the selected host. The deployment workflow at `.github/workflows/deploy-pages.yml` assembles only the four recipient pages, their shared CSS/JavaScript, and the four MP3/lyric pairs. It does not publish the ODT lyric sources or project documentation. The Pages site is not live yet: an administrator must set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Until the workflow completes successfully, the expected project-site base is `https://kimbers7076.github.io/rsee---responsive_song_experience_engine/`, but the recipient URLs are not verified or ready to share.
+
+The pages include `noindex` metadata, which asks search engines not to index them. It is not access control; anyone who obtains a recipient URL can open that page and recording.
+
+## Project records
+
+- [Development status](DEVELOPMENT_STATUS.md) — current implementation and verification.
+- [Project charter](PROJECT_CHARTER.md) — earlier broader product scope and the current-delivery clarification.
 - [Changelog](CHANGELOG.md) — dated project changes.
+- [Repository structure](docs/REPOSITORY_STRUCTURE.md) — repository map.
 
-## Current phase
-
-Initial repository scaffolding is complete and approved. Lia's Song Milestone A has been explicitly authorized and implemented as a local playback prototype. The broader architecture remains proposed and pending human review; no later implementation milestone is authorized here. No build, test, or runtime commands are defined yet.
+Earlier architecture documents record a broader reusable-engine and collection plan. That plan is deferred for this four-page delivery and does not require lyric synchronization, visuals, accounts, databases, or publishing infrastructure here.

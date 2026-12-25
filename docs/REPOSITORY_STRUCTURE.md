@@ -1,46 +1,46 @@
 # Repository Structure
 
-This document describes the current scaffold. Directories marked as planned contain only `.gitkeep` placeholders; they do not contain implemented application code.
+The current deliverable is four standalone recipient pages. Each page uses the shared styles/status script and its own original MP3 and Markdown lyric source. The root page does not list recipients or songs.
 
 ```text
 .
+├── .github/workflows/deploy-pages.yml  # Builds an allowlisted Pages artifact and deploys it
+├── index.html                 # No-listing root page
+├── 404.html
+├── assets/
+│   ├── recipient.css          # Shared warm responsive styling
+│   └── recipient.js           # Markdown lyrics and player status
+├── lia/index.html
+├── erica/index.html
+├── robin/index.html
+├── ryan/index.html
+├── songs/
+│   ├── Lias_Song.mp3
+│   ├── Lias_Song_lyrics.md
+│   ├── Ericas_Song.mp3
+│   ├── Ericas_Song_lyrics.md
+│   ├── Robins_Song.mp3
+│   ├── Robins_Song_lyrics.md
+│   ├── Ryans_Song.mp3
+│   └── Ryans_Song_lyrics.md
+├── Lyrics/                    # Original ODT lyric sources
 ├── README.md
 ├── PROJECT_CHARTER.md
 ├── DEVELOPMENT_STATUS.md
 ├── CHANGELOG.md
 ├── docs/
-│   ├── REPOSITORY_STRUCTURE.md
-│   └── architecture/
-│       ├── OVERVIEW.md
-│       └── decisions/
-│           └── ADR-0001-initial-scaffolding.md
-├── src/
-│   ├── app/
-│   └── engine/
-│       ├── audio/
-│       ├── lyrics/
-│       ├── visuals/
-│       └── responsive/
-├── songs/
-└── tests/
+│   └── architecture/          # Earlier broader architecture planning
+├── src/app/.gitkeep           # Unused scaffold placeholder
+└── tests/.gitkeep             # No automated test suite
 ```
 
-## Directory responsibilities
+## Current page responsibilities
 
-- `src/app/` — planned Presentation Layer for collection browsing, experience selection, navigation (including return to a collection), and user-facing composition and rendering. It does not own playback or lyric synchronization.
-- `src/engine/` — planned reusable engine behavior for active experiences, independent of a specific song, recipient, or collection. It operates on supplied song-specific content and does not own collection navigation/management or song-specific content.
-- `src/engine/audio/` — planned playback and audio-analysis responsibilities.
-- `src/engine/lyrics/` — planned lyric timing and synchronization responsibilities.
-- `src/engine/visuals/` — planned visual rendering and gradient responsibilities.
-- `src/engine/responsive/` — planned responsive behavior across display classes. Playback and lyric synchronization must continue across layout changes; the division of individual layout responsibilities between engine and Presentation Layer remains unresolved.
-- `songs/` — planned song-specific content for individual complete experiences, including associated audio, lyric timing, opening and closing messages, and song-specific presentation content. This content is supplied to the reusable engine and is distinct from reusable presentation behavior. No song content is present.
-- `tests/` — planned automated test organization; no framework or tests are present.
-- `docs/architecture/` — architecture proposals and decisions.
+- `lia/`, `erica/`, `robin/`, and `ryan/` — separate recipient pages. Each page identifies one recipient and song, loads that song's original MP3, and shows its complete lyrics below the native player. The pages do not link to one another.
+- `assets/recipient.css` — shared layout and visual styling.
+- `assets/recipient.js` — loads the page's lyric Markdown as text and reports basic player states/errors. It does not synchronize lyrics or modify their wording.
+- `songs/` — original MP3 recordings and their existing Markdown lyric sources.
+- `index.html` — a neutral root page with no recipient or song listing.
+- `404.html` — generic missing-page response.
 
-## Future organization
-
-Additional structure (for example, public web assets, fixtures, or test subdivisions) should be added when the approved implementation architecture needs it. Avoid creating empty layers without a concrete use.
-
-Recipient collections, individual song experiences, the reusable engine, and the presentation layer are conceptual responsibilities selected for architecture planning. They do not require four separately deployed components or applications, and this scaffold does not add directories or implementation layers solely to represent them. Collection references and link representation, along with the technical mechanism for adding prepared experiences under the approved owner/authorized-person rule, remain undecided.
-
-The conceptual dependency is from collection selection through the Presentation Layer to an active experience operated by the engine. The engine does not need recipient or collection ownership information. No circular dependencies or additional responsibility/directory are currently identified. The four boundaries and their detailed ownership remain proposed for planning, not approved architecture.
+The recipient pages are static files. The Pages workflow copies only the listed website files into its artifact, leaving ODT lyric sources and project documentation out of the deployed site. Reliable seeking depends on the host honoring MP3 byte-range requests. The Pages site is not yet published because its GitHub source setting still needs to be set to GitHub Actions. Earlier architecture documents describe a broader engine and collection plan; that plan is deferred for the current four-page delivery.

@@ -1,5 +1,9 @@
 # Project Charter
 
+## Current delivery direction — 2026-12-25
+
+For the current recipient delivery, the earlier elaborate engine experience is superseded by four simple, standalone pages: one for Lia, Erica, Robin, and Ryan. Each page shows the recipient and song title, a native player for the original MP3, and the complete static lyrics from the existing Markdown source. No lyric synchronization, visualizer, animation, collection browsing, account, or publishing interface is part of this delivery. The earlier broader product and architecture plan below is deferred for this work and does not block these pages.
+
 ## Purpose
 
 RSEE (Responsive Song Experience Engine) is intended to be a reusable, responsive browser-based application for turning individual songs into personalized listening experiences. It is planned to combine audio playback, synchronized lyrics, and visuals that respond to audio characteristics.

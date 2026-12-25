@@ -1,0 +1,58 @@
+name: Deploy recipient pages to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Assemble public website files
+        run: |
+          set -eu
+          mkdir -p public/assets public/lia public/erica public/robin public/ryan public/songs
+          cp index.html 404.html public/
+          cp assets/recipient.css assets/recipient.js public/assets/
+          cp lia/index.html public/lia/
+          cp erica/index.html public/erica/
+          cp robin/index.html public/robin/
+          cp ryan/index.html public/ryan/
+          cp songs/Lias_Song.mp3 songs/Lias_Song_lyrics.md public/songs/
+          cp songs/Ericas_Song.mp3 songs/Ericas_Song_lyrics.md public/songs/
+          cp songs/Robins_Song.mp3 songs/Robins_Song_lyrics.md public/songs/
+          cp songs/Ryans_Song.mp3 songs/Ryans_Song_lyrics.md public/songs/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
