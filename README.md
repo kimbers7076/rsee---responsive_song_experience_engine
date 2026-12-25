@@ -2,7 +2,7 @@
 
 RSEE is a planned reusable, responsive, browser-based engine for personalized song experiences. Its intended experience combines audio playback, synchronized lyrics, and music-responsive visuals, with song-specific content supplied separately from reusable engine behavior.
 
-This repository currently contains the project charter, planning documentation, and an initial directory scaffold. **No application functionality has been implemented.** Requirements, proposals, pending approvals, and unimplemented work are distinguished throughout the documentation.
+This repository contains the project charter, planning documentation, initial directory scaffold, and the first Lia's Song playback page. Milestone A provides basic playback of the original recording. Lyrics, synchronization, music-reactive visuals, and the remaining experience flow are not implemented. Requirements, proposals, pending approvals, and implemented work are distinguished throughout the documentation.
 
 ## Start here
 
@@ -15,4 +15,4 @@ This repository currently contains the project charter, planning documentation, 
 
 ## Current phase
 
-Initial repository scaffolding is complete and approved. RSEE is moving into architecture review planning for the reusable Song Experience Engine. **No application functionality has been implemented, and implementation must not begin until the architecture receives human approval.** No build, test, or runtime commands are defined yet.
+Initial repository scaffolding is complete and approved. Lia's Song Milestone A has been explicitly authorized and implemented as a local playback prototype. The broader architecture remains proposed and pending human review; no later implementation milestone is authorized here. No build, test, or runtime commands are defined yet.

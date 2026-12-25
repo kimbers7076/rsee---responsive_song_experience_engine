@@ -1,10 +1,13 @@
 # Development Status
 
-**Current phase:** Architecture review planning
-**Status:** Initial repository scaffold is complete, approved, committed, and pushed. Architecture review and human architecture approval remain pending; application implementation has not started.
+**Current phase:** Lia's Song prototype — Milestone A (basic playback)
+**Status:** The initial scaffold is complete, approved, committed, and pushed. Milestone A is implemented and browser-tested locally. Broader architecture review and human architecture approval remain pending; no later implementation milestone has started.
 
 ## Completed in this phase
 
+- Created `index.html` as a simple responsive Lia's Song playback page using native browser audio controls and the original MP3.
+- Verified in headless Chrome that the MP3 loads, play advances, pause holds playback, resume advances, seeking to 120 seconds updates the elapsed time to 2:00 and progress to about 32.5%, and the duration displays as 6:09. No JavaScript runtime exceptions were reported.
+- Confirmed that `songs/Lias_Song.mp3` is unchanged.
 - Completed and received human approval for the initial repository scaffold and its documentation.
 - Committed the scaffold as `81b7feb` (`Initial RSEE project scaffold`) on `main` and successfully pushed it to `origin/main`.
 - Confirmed the local repository root and existing Git origin.
@@ -30,12 +33,13 @@
 
 ## Validation
 
-- Inspected the directory tree and Git status after scaffolding.
-- No automated tests or build checks were run; no application or tooling exists yet.
+- Opened `index.html` in headless Chrome and verified metadata loading, play, pause, resume, seeking, progress and time updates, and no JavaScript runtime exceptions.
+- No automated test suite or build tooling is defined; Milestone A was checked directly in the browser.
 
 ## Pending
 
 - Separate human review and approval of the proposed architecture boundaries before implementation.
+- Milestone B (verified lyric text and line-level synchronization) has not started. Authoritative lyric sources and a transcription workflow still need to be established.
 - Architecture remains proposed; the selected planning requirements do not approve it.
 - The selected lyric behavior and narrowed initial product scope are recorded requirements for architecture planning; overall architecture approval remains pending.
 - The selected visual behavior is also recorded for architecture planning; overall architecture approval remains pending.
@@ -47,7 +51,7 @@
 - Ownership clarifications and the absence of identified circular dependencies are conceptual planning findings, not approval of architecture or detailed interfaces.
 - Approval of recipient-collection product requirements does not approve collection architecture. Engine architecture, interfaces, data formats, and runtime relationships remain pending human review and approval.
 - The previously identified accounts/database scope conflict is resolved as an initial-release restriction. Initial publishing authorization rules are approved, but the technical mechanism remains unresolved. No database, authentication, hosting, subscription, distribution, or publishing-interface mechanism has been selected.
-- Architectural planning and approval before implementation.
+- Human architecture review and approval before any implementation beyond the specifically authorized Milestone A playback prototype.
 - Select a technology stack and define testing/build workflow during the approved planning phase.
 
 ## Repository observations
@@ -55,4 +59,4 @@
 - The repository's primary branch is `main`.
 - The configured `origin` points to the requested RSEE GitHub repository.
 - `main` tracks `origin/main`; the remote branch points to the same scaffold commit, which was successfully pushed.
-- No application implementation has started. Architecture review and human approval remain pending.
+- Only Lia's Song Milestone A playback has been implemented. Architecture review and human architecture approval remain pending; the owner explicitly authorized Milestone A only.
