@@ -50,7 +50,7 @@ The current runtime does not synchronize lyrics or analyze audio. The broader en
 
 ## GitHub Pages status
 
-The workflow at `.github/workflows/deploy-pages.yml` tests and builds the allowlisted static artifact. The five-page baseline at commit `2ee8332` deployed successfully through GitHub Actions. This local six-page publisher update, including Blaine, will become live after its workflow deployment succeeds.
+The workflow at `.github/workflows/deploy-pages.yml` tests and builds the allowlisted static artifact. The six-page publisher at commit `3a7bac6` deployed successfully through GitHub Actions run 4.
 
 The pages use `noindex` metadata, which discourages indexing but is not access control. Anyone who obtains a page URL can access its recording and lyrics.
 

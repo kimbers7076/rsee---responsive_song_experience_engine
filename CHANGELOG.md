@@ -4,7 +4,7 @@ All notable repository changes are recorded here. This project has not yet relea
 
 ## Unreleased — 2026-12-26
 
-- Copied the owner-supplied `my_created_songs` folder into the repository and added Blaine's original recording and exact lyric lines as a sixth generated recipient page. The existing five routes and playback implementation are retained. The new reusable publishing build passes locally; this change has not been committed, pushed, or deployed.
+- Copied the owner-supplied `my_created_songs` folder into the repository and added Blaine's original recording and exact lyric lines as a sixth generated recipient page. The existing five routes and playback implementation are retained. The six-page build and browser checks passed, and GitHub Actions run 4 deployed the site.
 
 ## Unreleased — 2026-12-24
 

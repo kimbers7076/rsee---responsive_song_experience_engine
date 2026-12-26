@@ -1,7 +1,7 @@
 # Development Status
 
 **Current phase:** Reusable static publishing foundation
-**Status:** Six recipient pages are generated from one JSON configuration and one shared template in the local reusable publisher. The latest deployed version is commit `2ee8332` (GitHub Actions run 3; build and Pages deploy succeeded). The reusable publisher and Blaine addition are local and uncommitted; this updated publisher has not yet been deployed.
+**Status:** Six recipient pages are generated from one JSON configuration and one shared template. Commit `3a7bac6` is deployed; GitHub Actions run 4 passed both build and Pages deployment.
 
 ## Implemented
 
@@ -26,17 +26,17 @@ Tested with headless Google Chrome 155 using a temporary localhost static server
 | Robin | That's My Big Sister | 3:55 | 7 sections, 52 lines | Passed; seek to 1:00 reached 1:00 | No horizontal overflow |
 | Ryan | MY ONLY SON | 5:02 | 8 sections, 64 lines | Passed; seek to 1:00 reached 1:00 | No horizontal overflow |
 | Peggy | Peggy's Song (filename-derived) | 5:02 | 10 sections, 63 lines | Passed; seek to 1:00 reached 1:00 | No horizontal overflow |
+| Blaine | Blaine's Song | 4:12 | 7 sections, 54 lines | Passed; seek to 1:00 reached 1:00 | No horizontal overflow |
 
-The five pre-existing routes were checked in Chrome before Blaine was added. Audio metadata loaded; play, pause, resume, and seek to 1:00 passed; lyric files loaded and rendered at the expected section/line counts; and a 390px viewport showed no horizontal overflow. All five existing MP3 byte-range requests returned HTTP 206. Blaine's generated page has passed the local build and unit tests but has not yet received a browser playback check.
+All six generated routes were checked in headless Chrome 155. Audio metadata loaded; play, pause, resume, and seek to 1:00 passed; lyric files exactly matched their source section and line order; and a 390px viewport showed no horizontal overflow. Each page retained native audio controls and the expected simple background. All six deployed MP3 and lyric assets returned HTTP 206 for byte-range requests.
 
-The current unit suite has 24 passing tests, including configuration validation, timing-file validation, chunk-planning/merge primitives, and generation of all six routes. The current working environment does not permit starting a local browser or preview server, so Blaine's page and the Lia timing editor have not received browser interaction checks in this environment.
+The current unit suite has 24 passing tests, including configuration validation, timing-file validation, chunk-planning/merge primitives, and generation of all six routes. The Lia timing editor has not received browser interaction checks.
 
 ## Hosting and remaining work
 
 - GitHub Pages is the selected host. The local `.github/workflows/deploy-pages.yml` runs the validation tests and builder, then uploads only the public website files: root/404 pages, six generated recipient pages, shared CSS/JavaScript, and each configured MP3/lyric pair. ODT sources, the `my_created_songs` source archive, and project documentation are excluded from the Pages artifact.
-- The repository is public and the local SSH remote can be read. The GitHub CLI credentials available in this environment are invalid, and the public GitHub Pages API currently reports that no Pages site is configured.
-- The five-page delivery at `2ee8332` is committed, pushed, and has a successful GitHub Pages deployment. The reusable publishing foundation and Blaine addition are local and uncommitted. The latest workflow change has passed local tests and a six-page build but has not run in GitHub Actions.
-- Before sharing Blaine's URL, deploy the updated publisher and verify its route, browser lyric loading, and MP3 seeking through HTTP byte ranges.
+- The repository is public and the local SSH remote is reachable. The GitHub Pages project site is active, with all six recipient pages deployed.
+- The five-page baseline at `2ee8332` and the six-page publisher at `3a7bac6` are committed and pushed. GitHub Actions run 4 passed its test, build, artifact upload, and Pages deploy jobs. The six recipient URLs and their MP3/lyric byte-range requests have been verified live.
 - The unlisted pages have no password protection. Search-engine `noindex` metadata discourages indexing but is not access control.
 
 ## Scope note
@@ -45,4 +45,4 @@ The generated pages replace hand-maintained HTML but remain a static publishing 
 
 Lia's word synchronizer is implemented but not active in the generated page because no verified timing file exists yet. Use `python3 scripts/serve_word_timing.py`, open `http://127.0.0.1:8765/tools/lia-word-timing.html`, mark and replay every word interval against the recording, and export `Lias_Song_word_timings.json`. Add the reviewed file under `songs/` and set Lia's `word_timing_file` in `experiences/songs.json`; the build then validates and packages it.
 
-The original five MP3s and ODT lyric sources were not modified. Blaine's MP3 was copied into `my_created_songs/` byte-identically from the owner-supplied folder. The source folder is not copied into the Pages artifact. The reusable publishing implementation and Blaine addition remain uncommitted and unpushed.
+The original five MP3s and ODT lyric sources were not modified. Blaine's MP3 was copied into `my_created_songs/` byte-identically from the owner-supplied folder. The source folder and ODT source archive are not copied into the Pages artifact. The six-page publisher is committed and deployed in `3a7bac6`.
