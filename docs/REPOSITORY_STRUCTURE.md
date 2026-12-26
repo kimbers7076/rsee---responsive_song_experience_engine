@@ -1,49 +1,46 @@
 # Repository Structure
 
-The current deliverable is five standalone recipient pages. Each page uses the shared styles/status script and its own original MP3 and Markdown lyric source. The root page does not list recipients or songs.
+The current site is built from one experience configuration and one shared HTML template. Recipient page HTML is generated into the ignored `public/` directory and uploaded by GitHub Pages Actions.
 
 ```text
 .
-├── .github/workflows/deploy-pages.yml  # Builds an allowlisted Pages artifact and deploys it
-├── index.html                 # No-listing root page
-├── 404.html
+├── .github/workflows/deploy-pages.yml
+├── experiences/
+│   └── songs.json                 # Recipient/page data and song asset references
+├── templates/
+│   └── recipient.html             # Reusable recipient page template
+├── scripts/
+│   └── build_site.py              # Standard-library validation and site builder
+├── tests/
+│   ├── test_build_site.py         # Validation and generated-site tests
+│   └── .gitkeep
 ├── assets/
-│   ├── recipient.css          # Shared warm responsive styling
-│   └── recipient.js           # Markdown lyrics and player status
-├── lia/index.html
-├── erica/index.html
-├── robin/index.html
-├── ryan/index.html
-├── peggy/index.html
+│   ├── recipient.css              # Shared responsive design
+│   └── recipient.js               # Audio status and readable lyric rendering
 ├── songs/
-│   ├── Lias_Song.mp3
-│   ├── Lias_Song_lyrics.md
-│   ├── Ericas_Song.mp3
-│   ├── Ericas_Song_lyrics.md
-│   ├── Robins_Song.mp3
-│   ├── Robins_Song_lyrics.md
-│   ├── Ryans_Song.mp3
-│   ├── Ryans_Song_lyrics.md
-│   ├── Peggys_Song.mp3
-│   └── Peggys_Song_lyrics.md
-├── Lyrics/                    # Original ODT lyric sources
+│   ├── *_Song.mp3                 # Original audio recordings
+│   ├── *_Song_lyrics.md           # UTF-8 readable lyric sources
+│   └── .gitkeep
+├── Lyrics/                        # Original ODT lyric sources; excluded from site artifact
+├── public/                        # Generated Pages artifact; ignored by Git
+├── src/app/.gitkeep               # Unused initial scaffold placeholder
+├── index.html                     # No-listing root page
+├── 404.html                       # Generic missing-page response
+├── .gitignore                     # Ignores generated output and Python bytecode
 ├── README.md
 ├── PROJECT_CHARTER.md
 ├── DEVELOPMENT_STATUS.md
-├── CHANGELOG.md
-├── docs/
-│   └── architecture/          # Earlier broader architecture planning
-├── src/app/.gitkeep           # Unused scaffold placeholder
-└── tests/.gitkeep             # No automated test suite
+└── CHANGELOG.md
 ```
 
-## Current page responsibilities
+## Publishing responsibilities
 
-- `lia/`, `erica/`, `robin/`, `ryan/`, and `peggy/` — separate recipient pages. Each page identifies one recipient and song, loads that song's original MP3, and shows its complete lyrics below the native player. The pages do not link to one another.
-- `assets/recipient.css` — shared layout and visual styling.
-- `assets/recipient.js` — loads the page's lyric Markdown as text and reports basic player states/errors. It does not synchronize lyrics or modify their wording.
-- `songs/` — original MP3 recordings and their existing Markdown lyric sources.
-- `index.html` — a neutral root page with no recipient or song listing.
-- `404.html` — generic missing-page response.
+- `experiences/songs.json` owns each page's recipient name, song title, route, audio path, lyrics path, and optional subtitle/opening/closing messages.
+- `templates/recipient.html` owns the shared HTML composition. It keeps the native player and full readable lyrics beneath it.
+- `scripts/build_site.py` validates the records and referenced assets, then writes `public/<path>/index.html` for every experience. It also copies the root pages, shared assets, audio, and lyric files into `public/`.
+- `tests/test_build_site.py` exercises configuration validation, escaping, safe output handling, and generation of all six routes and their assets.
+- `assets/` owns shared browser behavior and responsive styling. The current script renders lyrics; it does not synchronize them or analyze audio.
+- `songs/` owns the current audio and Markdown lyric files. Original ODT files are source material and are not copied into the Pages artifact.
+- `.github/workflows/deploy-pages.yml` runs tests and the builder, then uploads `public/` to Pages.
 
-The recipient pages are static files. The Pages workflow copies only the listed website files into its artifact, leaving ODT lyric sources and project documentation out of the deployed site. Reliable seeking depends on the host honoring MP3 byte-range requests. The Pages site is not yet published because its GitHub source setting still needs to be set to GitHub Actions. Earlier architecture documents describe a broader engine and collection plan; that plan is deferred for the current five-page delivery.
+The generated routes are `/lia/`, `/erica/`, `/robin/`, `/ryan/`, `/peggy/`, and `/blaine/`. Adding a recipient adds one JSON record and its content files; new original MP3s are kept in `my_created_songs/`, while Markdown lyrics are kept in `songs/`. No page-specific HTML file is needed. Recipient collections and future engine behavior remain outside this static publishing milestone.

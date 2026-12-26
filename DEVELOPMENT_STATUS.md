@@ -1,20 +1,23 @@
 # Development Status
 
-**Current phase:** Five-page personal song delivery
-**Status:** Five local recipient pages are implemented and browser-tested. They are not published online, so no recipient URLs are available yet. Peggy's fifth-page changes are uncommitted and unpushed for human review.
+**Current phase:** Reusable static publishing foundation
+**Status:** Six recipient pages are generated from one JSON configuration and one shared template in the local reusable publisher. The latest deployed version is commit `2ee8332` (GitHub Actions run 3; build and Pages deploy succeeded). The reusable publisher and Blaine addition are local and uncommitted; this updated publisher has not yet been deployed.
 
 ## Implemented
 
-- Added standalone pages at `lia/`, `erica/`, `robin/`, `ryan/`, and `peggy/` with the recipient's name, song title, a native audio player, and readable lyrics below it. Peggy's displayed title, “Peggy's Song,” is inferred from the audio and lyric filenames; the ODT source has no embedded title.
-- Each page loads only its matching original MP3 and lyric Markdown file. The lyric parser preserves text, section labels, and order; it does not synchronize or rewrite lyrics.
-- Added one shared warm, responsive stylesheet and a small shared script for lyric loading and player status/error messages.
-- Added `noindex` metadata. The site root has no recipient/song directory or links between pages. Link possession is not access control; a forwarded link can be used by anyone who obtains it.
-- Removed the previous Lia-only visualizer, opening/ending flow, section timing, and synchronized presentation from the recipient page.
-- Added no frameworks, packages, accounts, backend, database, or publishing system.
+- Added `experiences/songs.json` as the single source for recipient name, title, audio, lyrics, and optional subtitle/opening/closing messages.
+- Added one HTML template and a Python standard-library builder. The builder validates the full configuration and generates all six URL paths into a clean static artifact.
+- Replaced manually maintained recipient page HTML files with generated output. The shared CSS and player/lyrics script remain the browser runtime.
+- Added validation for missing assets, invalid file types/encoding, path traversal, duplicate page paths, asset-name collisions, unknown/missing fields, malformed JSON, and unsafe output replacement.
+- Added optional opening and closing message rendering without changing the current songs' content.
+- Kept the deployment artifact allowlisted to the root/404 pages, shared assets, generated recipient pages, MP3s, and Markdown lyrics. ODT sources and project documentation are excluded.
+- No framework or third-party package was introduced; the build and tests use Python's standard library.
+- Added a Lia-only timing format and playback renderer, plus a local word-timing editor that captures word start/end positions from the original audio player. Timings remain unfilled until they are reviewed against playback; the editor does not estimate them.
+- Added builder checks that timing intervals match every exact source word and occur in chronological order. The word-sync runtime is only added to a page configured with Lia timing data; the other recipient pages remain unchanged.
 
 ## Browser verification
 
-Tested with headless Google Chrome 155 using a temporary localhost static server that supports byte-range requests.
+Tested with headless Google Chrome 155 using a temporary localhost static server that supports byte-range requests. Also ran Python `unittest` tests for validation and generation.
 
 | Recipient | Song title shown | Audio duration reported by Chrome | Lyrics loaded | Playback / pause / seek / resume | 390px layout |
 |---|---|---:|---:|---|---|
@@ -24,18 +27,22 @@ Tested with headless Google Chrome 155 using a temporary localhost static server
 | Ryan | MY ONLY SON | 5:02 | 8 sections, 64 lines | Passed; seek to 1:00 reached 1:00 | No horizontal overflow |
 | Peggy | Peggy's Song (filename-derived) | 5:02 | 10 sections, 63 lines | Passed; seek to 1:00 reached 1:00 | No horizontal overflow |
 
-The MP3 requests returned HTTP 206 for byte ranges, and lyric/page requests loaded successfully. Peggy's page was checked in Chrome at a 390px viewport; playback, pause, resume, seeking, and full lyrics loading passed. No application JavaScript errors were observed during the tested interactions. Actual recipient devices and browsers have not been tested.
+The five pre-existing routes were checked in Chrome before Blaine was added. Audio metadata loaded; play, pause, resume, and seek to 1:00 passed; lyric files loaded and rendered at the expected section/line counts; and a 390px viewport showed no horizontal overflow. All five existing MP3 byte-range requests returned HTTP 206. Blaine's generated page has passed the local build and unit tests but has not yet received a browser playback check.
+
+The current unit suite has 24 passing tests, including configuration validation, timing-file validation, chunk-planning/merge primitives, and generation of all six routes. The current working environment does not permit starting a local browser or preview server, so Blaine's page and the Lia timing editor have not received browser interaction checks in this environment.
 
 ## Hosting and remaining work
 
-- GitHub Pages is the selected host. `.github/workflows/deploy-pages.yml` assembles only the public website files: the root/404 pages, five recipient pages, shared CSS/JavaScript, and each MP3/lyric pair. ODT sources and project documentation are excluded from the Pages artifact.
+- GitHub Pages is the selected host. The local `.github/workflows/deploy-pages.yml` runs the validation tests and builder, then uploads only the public website files: root/404 pages, six generated recipient pages, shared CSS/JavaScript, and each configured MP3/lyric pair. ODT sources, the `my_created_songs` source archive, and project documentation are excluded from the Pages artifact.
 - The repository is public and the local SSH remote can be read. The GitHub CLI credentials available in this environment are invalid, and the public GitHub Pages API currently reports that no Pages site is configured.
-- The workflow and website changes are prepared for `main`. A repository administrator must set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** before the site can deploy. No live recipient URL has been verified yet.
-- After that setting is enabled, verify the Actions deployment, each of the five project-site URLs, browser lyric loading, and MP3 seeking through HTTP byte ranges before sharing.
+- The five-page delivery at `2ee8332` is committed, pushed, and has a successful GitHub Pages deployment. The reusable publishing foundation and Blaine addition are local and uncommitted. The latest workflow change has passed local tests and a six-page build but has not run in GitHub Actions.
+- Before sharing Blaine's URL, deploy the updated publisher and verify its route, browser lyric loading, and MP3 seeking through HTTP byte ranges.
 - The unlisted pages have no password protection. Search-engine `noindex` metadata discourages indexing but is not access control.
 
 ## Scope note
 
-This five-page delivery supersedes the previous elaborate Lia prototype for the current recipient experience. The broader reusable engine, recipient collection, lyric synchronization, and audio-visualizer planning remains in older project documents as deferred planning; none of it is required by these pages.
+The generated pages replace hand-maintained HTML but remain a static publishing foundation, not the complete reusable song engine. Audio analysis, synchronized lyrics for other recipients, and growing recipient collections remain future capabilities; this Lia-only milestone does not constrain their later architecture.
 
-The four existing MP3s and all ODT lyric sources were not modified. Peggy's MP3 was copied from `/home/kimberly/Music/Song_Project/My_Created_Songs/Peggys_Song.mp3`; the source and copy hashes match. The Peggy Markdown lyric file preserves all 73 non-empty source paragraphs in order, with the filename-derived H1 title. The four-page website and deployment files remain committed and pushed as `2c02b1d` and `d48bdae`; Peggy's fifth-page changes are local and await human review. The Pages source setting remains pending.
+Lia's word synchronizer is implemented but not active in the generated page because no verified timing file exists yet. Use `python3 scripts/serve_word_timing.py`, open `http://127.0.0.1:8765/tools/lia-word-timing.html`, mark and replay every word interval against the recording, and export `Lias_Song_word_timings.json`. Add the reviewed file under `songs/` and set Lia's `word_timing_file` in `experiences/songs.json`; the build then validates and packages it.
+
+The original five MP3s and ODT lyric sources were not modified. Blaine's MP3 was copied into `my_created_songs/` byte-identically from the owner-supplied folder. The source folder is not copied into the Pages artifact. The reusable publishing implementation and Blaine addition remain uncommitted and unpushed.

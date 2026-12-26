@@ -5,25 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="referrer" content="no-referrer">
-    <title>For Peggy — Peggy's Song</title>
+    <title>For $recipient_name — $song_title</title>
     <link rel="stylesheet" href="../assets/recipient.css">
     <script src="../assets/recipient.js" defer></script>
+$word_sync_script
   </head>
-  <body data-lyrics="../songs/Peggys_Song_lyrics.md">
+  <body data-lyrics="$lyrics_url"$word_timing_markup>
     <main class="page-card">
       <header>
-        <p class="eyebrow">A song for Peggy</p>
-        <h1>Peggy's Song</h1>
+        <p class="eyebrow">A song for $recipient_name</p>
+        <h1>$song_title</h1>
         <p class="recipient-note">Made with love for you.</p>
+$subtitle_markup
+$opening_message_markup
       </header>
-      <section class="player-block" aria-label="Peggy's song player">
+      <section class="player-block" aria-label="$recipient_name's song player">
         <p class="player-label">Listen to your song</p>
-        <audio controls preload="metadata" playsinline aria-label="Play Peggy's Song for Peggy">
-          <source src="../songs/Peggys_Song.mp3" type="audio/mpeg">
+        <audio controls preload="metadata" playsinline aria-label="Play $song_title for $recipient_name">
+          <source src="$audio_url" type="audio/mpeg">
           Your browser does not support MP3 playback.
         </audio>
         <p id="player-status" role="status" aria-live="polite">Preparing your song…</p>
       </section>
+$closing_message_markup
       <section class="lyrics" aria-labelledby="lyrics-title">
         <h2 id="lyrics-title">Lyrics</h2>
         <div id="lyrics-content" aria-busy="true"><p class="lyrics-status">Loading lyrics…</p></div>

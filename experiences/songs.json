@@ -1,0 +1,47 @@
+{
+  "experiences": [
+    {
+      "path": "lia",
+      "recipient_name": "Lia",
+      "song_title": "My Baby, Always",
+      "subtitle": "A Mother's Song to Lia *",
+      "audio_file": "songs/Lias_Song.mp3",
+      "lyrics_file": "songs/Lias_Song_lyrics.md"
+    },
+    {
+      "path": "erica",
+      "recipient_name": "Erica",
+      "song_title": "MY MISS AMERICA",
+      "audio_file": "songs/Ericas_Song.mp3",
+      "lyrics_file": "songs/Ericas_Song_lyrics.md"
+    },
+    {
+      "path": "robin",
+      "recipient_name": "Robin",
+      "song_title": "That's My Big Sister",
+      "audio_file": "songs/Robins_Song.mp3",
+      "lyrics_file": "songs/Robins_Song_lyrics.md"
+    },
+    {
+      "path": "ryan",
+      "recipient_name": "Ryan",
+      "song_title": "MY ONLY SON",
+      "audio_file": "songs/Ryans_Song.mp3",
+      "lyrics_file": "songs/Ryans_Song_lyrics.md"
+    },
+    {
+      "path": "peggy",
+      "recipient_name": "Peggy",
+      "song_title": "Peggy's Song",
+      "audio_file": "songs/Peggys_Song.mp3",
+      "lyrics_file": "songs/Peggys_Song_lyrics.md"
+    },
+    {
+      "path": "blaine",
+      "recipient_name": "Blaine",
+      "song_title": "Blaine's Song",
+      "audio_file": "my_created_songs/Blaines_Song.mp3",
+      "lyrics_file": "songs/Blaines_Song_lyrics.md"
+    }
+  ]
+}

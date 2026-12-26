@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lia alignment review</title>
+    <style>
+      body { max-width: 76rem; margin: 1.5rem auto; padding: 0 1rem; color: #302923; font: 1rem/1.45 system-ui, sans-serif; }
+      audio { width: 100%; }
+      .toolbar { position: sticky; top: 0; z-index: 2; padding: 0.8rem; background: #fffdf8; border: 1px solid #b9aa99; }
+      .toolbar button, .line button { margin: 0.2rem; padding: 0.45rem 0.65rem; }
+      .line { margin: 1.2rem 0; padding: 0.8rem; border: 1px solid #ddd; }
+      .line.needs-review { border-color: #bd7b32; background: #fff9ef; }
+      .line-heading { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+      .line-heading h2 { margin: 0; font: 500 1.2rem Georgia, serif; }
+      .word-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
+      .word { min-width: 11rem; padding: 0.45rem; border: 1px solid #d7d0c8; border-radius: 0.35rem; background: white; }
+      .word.needs-review { border-color: #bd7b32; }
+      .word.playing { outline: 2px solid #865a55; }
+      .word-text { display: inline-block; min-width: 4rem; font-weight: 650; }
+      .word input { width: 5rem; }
+      .interval { display: flex; align-items: center; gap: 0.25rem; margin-top: 0.3rem; }
+      .review-reason, #summary { color: #66584e; font-size: 0.88rem; }
+      #summary { white-space: pre-wrap; }
+      #status { min-height: 1.4em; }
+      .missing { color: #a33; }
+    </style>
+  </head>
+  <body>
+    <h1>Lia word alignment review</h1>
+    <p>Load the automatic candidate JSON. Review only flagged spans, play any word or line, adjust a boundary if needed, then export the timing JSON used by Lia’s page.</p>
+    <audio id="audio" controls preload="metadata" playsinline>
+      <source src="../songs/Lias_Song.mp3" type="audio/mpeg">
+    </audio>
+    <div class="toolbar">
+      <label>Automatic candidate JSON <input id="candidate" type="file" accept="application/json,.json"></label>
+      <button id="export" type="button" disabled>Export reviewed timing JSON</button>
+      <p id="summary">No alignment candidate loaded.</p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </div>
+    <main id="review"></main>
+    <script type="module">
+      const audio = document.querySelector("#audio");
+      const root = document.querySelector("#review");
+      const summary = document.querySelector("#summary");
+      const status = document.querySelector("#status");
+      const exportButton = document.querySelector("#export");
+      let candidate = null;
+      let stopAt = null;
+      let activeWordElement = null;
+
+      function timeValue(value) {
+        return typeof value === "number" && Number.isFinite(value) ? value : null;
+      }
+      function setBoundary(word, boundary, value, input, card) {
+        word[boundary] = value === "" ? null : Number(value);
+        word.needs_review = true;
+        word.reviewed = false;
+        input.value = word[boundary] === null ? "" : word[boundary].toFixed(3);
+        card.classList.add("needs-review");
+        validateForExport();
+      }
+      function wordTimes(word) {
+        return [timeValue(word.start), timeValue(word.end)];
+      }
+      function validateForExport() {
+        let previousStart = -1;
+        let complete = Boolean(candidate && candidate.lines.length);
+        let unresolved = 0;
+        const duration = timeValue(candidate?.alignment?.audio_duration);
+        for (const line of candidate?.lines ?? []) {
+          for (const word of line.words) {
+            const [start, end] = wordTimes(word);
+            if (start === null || end === null || start < 0 || start <= previousStart || end <= start || (duration !== null && end > duration)) complete = false;
+            if (word.needs_review && !word.reviewed) unresolved += 1;
+            if (start !== null) previousStart = start;
+          }
+        }
+        exportButton.disabled = !complete || unresolved > 0;
+        if (candidate) status.textContent = complete
+          ? (unresolved ? `${unresolved} flagged words still need a review.` : "All intervals are present and ordered. Export is ready.")
+          : "Some word intervals are missing or invalid. Review the highlighted words and correct them.";
+      }
+      function playRange(start, end, element) {
+        if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return;
+        audio.currentTime = Math.max(0, start - 0.2);
+        stopAt = end + 0.25;
+        activeWordElement?.classList.remove("playing");
+        activeWordElement = element;
+        element?.classList.add("playing");
+        audio.play();
+      }
+      audio.addEventListener("timeupdate", () => {
+        if (stopAt !== null && audio.currentTime >= stopAt) {
+          audio.pause();
+          stopAt = null;
+          activeWordElement?.classList.remove("playing");
+        }
+      });
+      audio.addEventListener("pause", () => {
+        activeWordElement?.classList.remove("playing");
+        activeWordElement = null;
+      });
+
+      function render() {
+        root.replaceChildren();
+        for (const line of candidate.lines) {
+          const section = document.createElement("section");
+          section.className = "line";
+          const heading = document.createElement("div");
+          heading.className = "line-heading";
+          const title = document.createElement("h2");
+          title.textContent = `${line.section || "Lyrics"} · line ${line.index + 1}`;
+          const linePlay = document.createElement("button");
+          linePlay.type = "button";
+          linePlay.textContent = "Play line";
+          linePlay.addEventListener("click", () => {
+            const timed = line.words.filter(word => timeValue(word.start) !== null && timeValue(word.end) !== null);
+            if (timed.length) playRange(timed[0].start, timed.at(-1).end, section);
+          });
+          heading.append(title, linePlay);
+          const words = document.createElement("div");
+          words.className = "word-list";
+          for (const word of line.words) {
+            const card = document.createElement("div");
+            card.className = `word${word.needs_review ? " needs-review" : ""}`;
+            const label = document.createElement("span");
+            label.className = "word-text";
+            label.textContent = word.text;
+            const play = document.createElement("button");
+            play.type = "button";
+            play.textContent = "▶";
+            play.setAttribute("aria-label", `Play ${word.text}`);
+            play.addEventListener("click", () => playRange(word.start, word.end, card));
+            const interval = document.createElement("div");
+            interval.className = "interval";
+            interval.append(document.createTextNode("Start"));
+            for (const boundary of ["start", "end"]) {
+              if (boundary === "end") interval.append(document.createTextNode("End"));
+              const input = document.createElement("input");
+              input.type = "number";
+              input.min = "0";
+              input.step = "0.01";
+              input.value = timeValue(word[boundary]) === null ? "" : word[boundary].toFixed(3);
+              input.setAttribute("aria-label", `${boundary} time for ${word.text}`);
+              input.addEventListener("change", () => setBoundary(word, boundary, input.value, input, card));
+              interval.append(input);
+              for (const delta of [-0.05, 0.05]) {
+                const nudge = document.createElement("button");
+                nudge.type = "button";
+                nudge.textContent = delta < 0 ? "−.05" : "+.05";
+                nudge.setAttribute("aria-label", `${delta < 0 ? "Move" : "Move"} ${boundary} ${Math.abs(delta)} seconds`);
+                nudge.addEventListener("click", () => {
+                  const current = timeValue(word[boundary]);
+                  if (current === null) return;
+                  setBoundary(word, boundary, String(Math.max(0, current + delta)), input, card);
+                });
+                interval.append(nudge);
+              }
+            }
+            if (word.review_reasons?.length) {
+              const reason = document.createElement("p");
+              reason.className = "review-reason";
+              reason.textContent = word.review_reasons.join("; ");
+              card.append(reason);
+            }
+            if (word.needs_review) {
+              const reviewedLabel = document.createElement("label");
+              const reviewed = document.createElement("input");
+              reviewed.type = "checkbox";
+              reviewed.checked = Boolean(word.reviewed);
+              reviewed.addEventListener("change", () => {
+                word.reviewed = reviewed.checked;
+                validateForExport();
+              });
+              reviewedLabel.append(reviewed, document.createTextNode(" Reviewed"));
+              card.append(reviewedLabel);
+            }
+            card.append(label, play, interval);
+            words.append(card);
+          }
+          section.append(heading, words);
+          root.append(section);
+        }
+        validateForExport();
+      }
+
+      document.querySelector("#candidate").addEventListener("change", async event => {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        try {
+          candidate = JSON.parse(await file.text());
+          if (candidate.version !== 1 || !Array.isArray(candidate.lines)) throw new Error("Unsupported candidate format.");
+          candidate.lines.forEach((line, index) => {
+            line.index = index;
+            if (!Array.isArray(line.words)) throw new Error(`Line ${index + 1} has no word list.`);
+            line.words.forEach(word => {
+              if (word.start === null || word.end === null || word.needs_review) word.needs_review = true;
+              if (!Array.isArray(word.review_reasons)) word.review_reasons = word.needs_review ? ["Alignment flagged for review"] : [];
+            });
+          });
+          const details = candidate.alignment || {};
+          summary.textContent = [
+            `Alignment: ${details.tool || "Automatic candidate"}`,
+            details.status || "Candidate timings are unverified until reviewed against playback.",
+            details.long_context_warning || "",
+            details.diagnostics ? `Diagnostics: ${JSON.stringify(details.diagnostics)}` : "",
+            details.unmatched_words?.length ? `Unmatched words: ${details.unmatched_words.length}` : "",
+            ...(details.warnings || [])
+          ].filter(Boolean).join("\n");
+          render();
+        } catch (error) {
+          candidate = null;
+          root.replaceChildren();
+          status.textContent = `Could not load candidate: ${error.message}`;
+          exportButton.disabled = true;
+        }
+      });
+      exportButton.addEventListener("click", () => {
+        const clean = {
+          version: 1,
+          lines: candidate.lines.map(line => ({
+            text: line.text,
+            words: line.words.map(word => ({ text: word.text, start: word.start, end: word.end }))
+          }))
+        };
+        const blob = new Blob([`${JSON.stringify(clean, null, 2)}\n`], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "Lias_Song_word_timings.json";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+    </script>
+  </body>
+</html>

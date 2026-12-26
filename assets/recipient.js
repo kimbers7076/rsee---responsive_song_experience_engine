@@ -1,6 +1,12 @@
 const audio = document.querySelector("audio");
 const playerStatus = document.querySelector("#player-status");
 const lyricsPanel = document.querySelector("#lyrics-content");
+const closingMessage = document.querySelector("#closing-message");
+
+if (closingMessage) {
+  audio.addEventListener("ended", () => { closingMessage.hidden = false; });
+  audio.addEventListener("play", () => { closingMessage.hidden = true; });
+}
 
 function parseLyrics(markdown) {
   const sections = [];
@@ -68,4 +74,4 @@ audio.addEventListener("error", () => {
   playerStatus.dataset.error = "true";
 });
 
-loadLyrics();
+if (!document.body.dataset.wordTimings) loadLyrics();
